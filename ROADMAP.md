@@ -23,6 +23,10 @@ Eksmu is a protocol first and a website second: [SPEC.md](SPEC.md) defines the f
    - Redactions made for privacy or legal reasons propagate with the record's digest preserved, as in the single-instance case.
    - Recognition is opt-in per instance and revocable; nothing is recognised automatically.
 5. **Third-party implementations.** Versioned conformance levels and published test vectors so an implementation written without the Eksmu code can claim a level that `conform` can check.
+6. **Universal $x_\mu$ stamping and frontend/domain separation ([RFC 0033](docs/rfcs/0033-universal-xmu-stamping-and-domain-profiles.md)).** Decouple the media-agnostic protocol (`eksmu-protocol`, which assigns a dual-chain spacetime coordinate $x_\mu$ via `eksmu.record-chain.v1` + Bitcoin OpenTimestamps) from domain-specific frontends and communities (academic inquiry, literature/poetry/fiction, music, video, or a standalone hash stamper):
+   - **U1 — Client-side & blinded $x_\mu$ stamps (`stamp` records):** Stamp unpublished drafts or large media files by computing a raw SHA-256 or a nonce-blinded commitment locally in the browser/CLI without uploading file bytes, verifiable offline via `eksmu_verify.py verify-stamp`.
+   - **U2 — Domain profiles & transparent AI/tool provenance:** Optional, non-discriminatory metadata for medium (`inquiry`, `literature`, `music`, `video`, etc.) and creation tools (`human`, `ai_assisted`, `ai_generated`).
+   - **U3/U4 — Medium-aware AI tagging & modular frontend lenses:** Domain-appropriate AI classification/discovery and separate UI views/frontends sharing the same underlying protocol chain.
 
 ## Open questions
 
