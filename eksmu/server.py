@@ -36,7 +36,26 @@ CARD_SVG_PATH = re.compile(rf'/(?:(zh|en)/)?w/({_UUID_RE})/card\.svg')
 WORK_PDF_PATH = re.compile(rf'/(?:(zh|en)/)?w/([^/]+)/pdf/([^/]+)')
 WORK_HTML_PATH = re.compile(rf'/(?:(zh|en)/)?w/([^/]+)/html/([^/]+)')
 BADGE_SVG_PATH = re.compile(rf'/api/badge/({_UUID_RE})\.svg')
-PUBLIC_DISCOVERY_PATHS = {'/robots.txt', '/sitemap.xml', '/feed.xml', '/.well-known/eksmu.json'}
+PUBLIC_DISCOVERY_PATHS = {'/robots.txt', '/llms.txt', '/0d96d725daf636ef5e36e78a2919b490.txt', '/sitemap.xml', '/feed.xml', '/.well-known/eksmu.json'}
+_INDEXNOW_KEY = '0d96d725daf636ef5e36e78a2919b490'
+_LLMS_TXT = (
+    '# Eksmu\n\n'
+    '> Open inquiry community for publishing papers, questions, and work in progress — '
+    'with citable versions, online LaTeX-to-PDF/HTML compilation, AI issue-listing assistance, '
+    'and a public record chain anchored to Bitcoin time.\n\n'
+    'Anyone may publish research and progress regardless of institution or credentials, '
+    'keep citable versions, and move inquiry forward through discussion, reproduction, and collaboration.\n\n'
+    '## Key Pages & Machine-Readable Endpoints\n'
+    '- Chinese Home (简体中文): https://eksmu.com/zh/\n'
+    '- English Home: https://eksmu.com/en/\n'
+    '- Sitemap: https://eksmu.com/sitemap.xml\n'
+    '- Atom Feed: https://eksmu.com/feed.xml\n'
+    '- Instance Descriptor: https://eksmu.com/.well-known/eksmu.json\n'
+    '- Source Attestation: https://eksmu.com/api/source\n'
+    '- Public Record Chain: https://eksmu.com/api/chain\n'
+    '- Public Mirror: https://eksmu.com/api/mirror\n'
+    '- Open Protocol & Reference Implementation: https://github.com/magicknight/eksmu-protocol\n'
+).encode('utf-8')
 
 
 def load_json(raw: bytes) -> dict:
@@ -549,6 +568,12 @@ def _make_server(database: str | Path, port: int, *, verification: bool,
                     from . import work_page
                     origin = proxy[0] if proxy else f"http://{self.headers.get('Host')}"
                     self.send(200, work_page.robots_txt(origin), 'text/plain; charset=utf-8')
+                    return
+                if not writing and path == '/llms.txt':
+                    self.send(200, _LLMS_TXT, 'text/plain; charset=utf-8')
+                    return
+                if not writing and path == f'/{_INDEXNOW_KEY}.txt':
+                    self.send(200, _INDEXNOW_KEY.encode('ascii'), 'text/plain; charset=utf-8')
                     return
                 if not writing and path in {'/sitemap.xml', '/feed.xml'}:
                     from . import work_page
